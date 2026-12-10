@@ -19,6 +19,8 @@ mihomo() {
                 return 1
             fi
 
+            chmod +x "$MIHOMO"
+
             # 检查配置文件
             if [[ ! -f "$CONFIG/config.yaml" ]]; then
                 echo "Error: config.yaml not found: $CONFIG"
