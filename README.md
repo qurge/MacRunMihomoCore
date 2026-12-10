@@ -33,9 +33,9 @@ mihomo stop
 
 ```text
 ~/.config/mihomo/
-├── mihomo          # mihomo 二进制文件
-├── config.yaml     # 配置文件
-└── mihomo.sh       # 管理脚本
+├── mihomo-darwin-arm64   # mihomo 二进制文件
+├── config.yaml           # 配置文件
+└── mihomo.sh             # 管理脚本
 ```
 
 ## 其他
