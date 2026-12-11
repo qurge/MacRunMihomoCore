@@ -10,16 +10,8 @@ mac 下面有很多 clash 的 gui 客户端，他们都是基于 mihomo 内核�
 
 ## 配置 ~/.zshrc
 
-添加：
-
 ```shell
-source "$HOME/.config/mihomo/mihomo.sh"
-```
-
-生效：
-
-```shell
-source ~/.zshrc
+echo 'export PATH="$HOME/.config/mihomo:$PATH"' >> ~/.zshrc && source ~/.zshrc
 ```
 
 ## 使用方法
