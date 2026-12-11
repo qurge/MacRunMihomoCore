@@ -7,6 +7,15 @@ PLIST="/Library/LaunchDaemons/$LABEL.plist"
 MIHOMO="$HOME/.config/mihomo/mihomo-darwin-arm64"
 CONFIG="$HOME/.config/mihomo"
 
+ZSHRC="$HOME/.zshrc"
+PATH_LINE='export PATH="$HOME/.config/mihomo:$PATH"'
+
+if ! grep -Fqx "$PATH_LINE" "$ZSHRC" 2>/dev/null; then
+    echo "$PATH_LINE" >> "$ZSHRC"
+fi
+
+source "$ZSHRC"
+
 mihomo() {
     case "$1" in
         start)
