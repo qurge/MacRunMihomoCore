@@ -13,13 +13,17 @@ mihomo() {
             # 停止旧服务
             sudo launchctl bootout "system/$LABEL" 2>/dev/null
 
-            # 检查 mihomo 文件
-            if [[ ! -x "$MIHOMO" ]]; then
+            # 检查 mihomo 文件（必须先 chmod 再判断 -x，否则刚下载的 644 文件会误报）
+            if [[ ! -f "$MIHOMO" ]]; then
                 echo "Error: Mihomo binary not found: $MIHOMO"
                 return 1
             fi
-
             chmod +x "$MIHOMO"
+
+            if [[ ! -x "$MIHOMO" ]]; then
+                echo "Error: Mihomo binary not executable: $MIHOMO"
+                return 1
+            fi
 
             # 检查配置文件
             if [[ ! -f "$CONFIG/config.yaml" ]]; then
