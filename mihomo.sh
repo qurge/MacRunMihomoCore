@@ -91,3 +91,7 @@ EOF
             ;;
     esac
 }
+
+# 快捷命令
+alias ms='mihomo start'
+alias mx='mihomo stop'
